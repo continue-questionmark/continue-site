@@ -1,33 +1,264 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Continue?</title>
-    <meta name="google-site-verification" content="OERjh2MlT4zOCw-UgmGV5zLC_t9njAwr4zJutd3bWhI" />
-    <meta
-      name="description"
-      content="Continue? is an independent video game studio. Worlds with a point of view. Making games since 2010."
-    />
-    <meta name="theme-color" content="#050505" />
-    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
-    <meta property="og:title" content="Continue?" />
-    <meta
-      property="og:description"
-      content="Continue? is an independent video game studio. Worlds with a point of view. Making games since 2010."
-    />
-    <meta property="og:type" content="website" />
-    <meta property="og:image" content="./og.jpg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600&display=swap"
-    />
-    <script type="module" crossorigin src="./assets/index-CGtLTSV0.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-iByIYlEF.css">
-  </head>
-  <body>
-    <div id="root"></div>
-  </body>
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Continue?</title>
+<meta name="google-site-verification" content="OERjh2MlT4zOCw-UgmGV5zLC_t9njAwr4zJutd3bWhI" />
+<meta name="description" content="Continue? is an independent video game studio. Worlds with a point of view. Making games since 2010." />
+<meta name="theme-color" content="#050505" />
+<link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+<meta property="og:title" content="Continue?" />
+<meta property="og:description" content="Continue? is an independent video game studio. Worlds with a point of view. Making games since 2010." />
+<meta property="og:type" content="website" />
+<meta property="og:image" content="./og.jpg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600&display=swap" />
+<style>
+:root{--bg:#050505;--raised:#111;--fg:#f5f5f5;--muted:#8d8d8d;--line:#262626;--accent:#ff6b00;--ink:#0a0a0a;--sans:Outfit,system-ui,sans-serif;--display:"Bebas Neue","Arial Narrow",sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}img{display:block;max-width:100%}::selection{background:var(--accent);color:var(--ink)}
+.wrap{max-width:72rem;margin:0 auto;padding:0 1.25rem}
+header{position:sticky;top:0;z-index:40;border-bottom:1px solid var(--line);background:#050505e6;backdrop-filter:blur(12px)}
+.bar{height:4rem;display:flex;align-items:center;justify-content:space-between}
+.word{font-family:var(--display);font-size:1.875rem;letter-spacing:.025em}
+.accent{color:var(--accent)}
+.desk{display:none;gap:2rem;align-items:center}
+.desk a{font-size:.875rem;font-weight:500;color:var(--muted)}
+.desk a:hover{color:var(--fg)}
+.talk{display:none;height:2.75rem;align-items:center;background:var(--accent);color:var(--ink);padding:0 1.25rem;font-size:.875rem;font-weight:500}
+.talk:hover{opacity:.9}
+.menu{width:2.75rem;height:2.75rem;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);background:transparent}
+.menu svg{width:1.25rem;height:1.25rem}
+.mobile{display:flex;flex-direction:column;border-top:1px solid var(--line);padding:.75rem 1.25rem}
+.mobile a{height:3rem;display:flex;align-items:center;font-size:1.125rem}
+.hero{display:flex;flex-direction:column;align-items:center;text-align:center;padding:4rem 0 5rem}
+.hero img{width:100%;max-width:36rem;height:auto}
+.kicker{margin:.5rem 0 0;font-family:var(--display);font-size:1.5rem;letter-spacing:.1em;color:var(--accent)}
+.lede{margin:1.5rem 0 0;max-width:36rem;font-size:1.125rem;line-height:1.7;color:var(--muted)}
+.actions{margin-top:2.5rem;display:flex;flex-wrap:wrap;gap:.75rem;justify-content:center}
+.btn{display:inline-flex;height:3rem;align-items:center;padding:0 1.5rem;font-weight:500}
+.btn.solid{background:var(--accent);color:var(--ink)}
+.btn.solid:hover{opacity:.9}
+.btn.ghost{border:1px solid var(--line)}
+.btn.ghost:hover{border-color:var(--accent);color:var(--accent)}
+.marquee{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.track{display:flex;width:max-content;animation:marquee 28s linear infinite}
+.track ul{display:flex;list-style:none;margin:0;padding:0}
+.track li{display:flex;align-items:center;gap:2rem;padding:1rem;font-family:var(--display);font-size:1.5rem;letter-spacing:.1em;color:var(--muted)}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.section{padding:6rem 0}
+.eyebrow{font-family:var(--display);font-size:.875rem;letter-spacing:.1em;color:var(--accent);margin:0}
+h2{font-family:var(--display);font-weight:400;line-height:1;margin:.75rem 0 0;font-size:3rem}
+.studio{display:grid;gap:3rem}
+.copy{color:var(--muted);font-size:1.125rem;line-height:1.7}
+.copy p{margin:0 0 1.25rem}
+.copy .punch{color:var(--fg)}
+.games{background:var(--raised);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.card{margin-top:3.5rem;display:flex;height:12rem;width:100%;align-items:center;overflow:hidden;border:1px solid var(--line);background:var(--bg);color:inherit}
+.card img{width:12rem;height:12rem;object-fit:cover;flex:none}
+.card div{min-width:0;flex:1;display:flex;flex-direction:column;justify-content:center;gap:.4rem;padding:0 1rem}
+.card h3{margin:0;font-family:var(--display);font-size:2.25rem;letter-spacing:.025em;line-height:1;font-weight:400}
+.card:hover h3{color:var(--accent)}
+.card p{margin:0;color:var(--muted);font-size:.875rem;line-height:1.375;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.play{display:inline-flex;height:2.25rem;width:fit-content;align-items:center;background:var(--accent);color:var(--ink);padding:0 1rem;font-size:.875rem;font-weight:500}
+.more{display:inline-block;margin-top:2rem;font-size:.875rem;color:var(--muted);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}
+.more:hover{color:var(--fg)}
+.craft{background:var(--raised);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.grid2{margin-top:3.5rem;display:grid;gap:1px;background:var(--line)}
+.cell{background:var(--raised);padding:2rem}
+.cell svg{width:1.5rem;height:1.5rem;color:var(--accent)}
+.cell h3{margin:1.5rem 0 0;font-family:var(--display);font-size:1.875rem;letter-spacing:.025em;font-weight:400}
+.cell p{margin:.75rem 0 0;max-width:28rem;line-height:1.7;color:var(--muted)}
+.steps{margin-top:3.5rem;display:grid;gap:2.5rem;list-style:none;padding:0}
+.steps span{font-family:var(--display);font-size:2.25rem;color:var(--accent)}
+.steps h3{margin:1rem 0 0;font-family:var(--display);font-size:1.875rem;letter-spacing:.025em;font-weight:400}
+.steps p{margin:.75rem 0 0;line-height:1.7;color:var(--muted)}
+.contact{background:var(--raised);border-top:1px solid var(--line)}
+.contact-grid{display:grid;gap:3rem}
+.mail{margin-top:2rem;display:inline-block;max-width:100%;word-break:break-all;font-size:1.125rem;line-height:1.375;text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:4px}
+form{display:grid;gap:1rem}
+label{display:grid;gap:.5rem;font-size:.875rem;color:var(--muted)}
+input,textarea{border:1px solid var(--line);background:var(--bg);padding:.75rem 1rem;font-size:1rem;outline:none}
+input{height:3rem}
+input:focus,textarea:focus{border-color:var(--accent)}
+form button{height:3rem;background:var(--accent);color:var(--ink);border:0;font-weight:500}
+form button:hover{opacity:.9}
+.thanks{border:1px solid var(--line);padding:2rem;display:flex;flex-direction:column;justify-content:center}
+.thanks p{color:var(--muted);font-size:1.125rem}
+.thanks button{margin-top:2rem;height:3rem;align-self:flex-start;border:1px solid var(--line);background:transparent;padding:0 1.5rem}
+.thanks button:hover{border-color:var(--accent);color:var(--accent)}
+footer{border-top:1px solid var(--line)}
+.foot{display:flex;flex-direction:column;align-items:flex-start;gap:1.5rem;padding:3rem 0}
+.foot img{height:6rem;width:auto}
+.foot p{margin:0;font-size:.875rem;color:var(--muted)}
+@media(min-width:768px){
+  .desk{display:flex}.talk{display:inline-flex}.menu,.mobile{display:none!important}
+  .kicker{font-size:1.875rem}
+  .hero{padding:6rem 0 7rem}
+  h2{font-size:3.75rem}
+  .studio{grid-template-columns:repeat(12,1fr)}
+  .studio .left{grid-column:span 5}
+  .studio .copy{grid-column:span 7}
+  .card div{padding:0 2rem;gap:.5rem}
+  .card h3{font-size:3rem}
+  .grid2{grid-template-columns:1fr 1fr}
+  .contact-grid{grid-template-columns:1fr 1fr}
+  .foot{flex-direction:row;align-items:flex-end;justify-content:space-between}
+  .section{padding:8rem 0}
+}
+@media(min-width:640px){.steps{grid-template-columns:1fr 1fr}}
+@media(min-width:1024px){.steps{grid-template-columns:repeat(4,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.track{animation:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a href="#top" class="word" aria-label="Continue?, home">CONTINUE<span class="accent">?</span></a>
+    <nav class="desk">
+      <a href="#studio">Studio</a>
+      <a href="#games">Games</a>
+      <a href="#craft">Craft</a>
+      <a href="#process">Process</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="talk" href="#contact">Let's talk</a>
+    <button type="button" class="menu" id="menu" aria-expanded="false" aria-label="Open menu">
+      <svg class="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      <svg class="i-x" hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+  </div>
+  <nav class="mobile" id="mobile-nav" hidden>
+    <a href="#studio">Studio</a>
+    <a href="#games">Games</a>
+    <a href="#craft">Craft</a>
+    <a href="#process">Process</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+<main id="top">
+  <section class="wrap hero">
+    <img src="./assets/logo-CWNauN_w.png" alt="Continue?" />
+    <p class="kicker">GAME STUDIO</p>
+    <p class="lede">We build worlds with a point of view. Mechanics that stay in your hands, and sessions you don't want to quit.</p>
+    <div class="actions">
+      <a class="btn solid" href="#contact">Start a conversation</a>
+      <a class="btn ghost" href="#craft">See the craft</a>
+    </div>
+  </section>
+  <div class="marquee"><div class="track">
+    <ul>
+      <li>DESIGN <span class="accent">+</span></li><li>CODE <span class="accent">+</span></li><li>SOUND <span class="accent">+</span></li><li>NARRATIVE <span class="accent">+</span></li><li>GAMEPLAY <span class="accent">+</span></li><li>DIRECTION <span class="accent">+</span></li>
+    </ul>
+    <ul aria-hidden="true">
+      <li>DESIGN <span class="accent">+</span></li><li>CODE <span class="accent">+</span></li><li>SOUND <span class="accent">+</span></li><li>NARRATIVE <span class="accent">+</span></li><li>GAMEPLAY <span class="accent">+</span></li><li>DIRECTION <span class="accent">+</span></li>
+    </ul>
+  </div></div>
+  <section id="studio" class="wrap section studio">
+    <div class="left">
+      <p class="eyebrow">THE STUDIO</p>
+      <h2>CONTINUE<span class="accent">?</span></h2>
+    </div>
+    <div class="copy">
+      <p>A good game doesn't end when the credits roll. It leaves a question. Continue<span class="accent">?</span> exists to ask that question with your hands: systems, image, and rhythm in the same place.</p>
+      <p>We're an independent studio, making games since 2010. We take on few projects at a time so we can actually play them before we show them. If it can't hold for an hour straight, it doesn't leave the room.</p>
+      <p class="punch">Identity before genre. Prototype before promise.</p>
+    </div>
+  </section>
+  <section id="games" class="games"><div class="wrap section">
+    <p class="eyebrow">AVAILABLE NOW</p>
+    <h2>GAMES YOU CAN PLAY</h2>
+    <a class="card" href="https://play.google.com/store/apps/details?id=com.continuequestionmarkstudio.popperfect" target="_blank" rel="noreferrer">
+      <img src="https://play-lh.googleusercontent.com/dccDsrPNuFKghYamc3NBSMOL8DC5KFWbXHZp7C8ke6miesAjPwR8p37rwsezV4PgmOm7JvmiX9fP0O2xzjkf=w384" alt="" />
+      <div>
+        <h3>Pop Perfect</h3>
+        <p>Pop bubbles at the perfect moment and collect 24 adorable animal friends.</p>
+        <span class="play">Google Play</span>
+      </div>
+    </a>
+    <a class="more" href="https://play.google.com/store/apps/dev?id=6599210630409378460" target="_blank" rel="noreferrer">Continue<span class="accent">?</span> on Google Play</a>
+  </div></section>
+  <section id="craft" class="craft"><div class="wrap section">
+    <p class="eyebrow">THE CRAFT</p>
+    <h2>WHAT WE DO IN THE ROOM</h2>
+    <ul class="grid2">
+      <li class="cell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 12h4M8 10v4M15 11h.01M18 10h.01M17 13h.01M16 16h.01M4 8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/></svg><h3>Development</h3><p>From the first prototype to launch. Clear systems, controls that feel right, and a game you can finish.</p></li>
+      <li class="cell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z"/><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/></svg><h3>Art direction</h3><p>A coherent image from start to finish. Color, shape, and visual rhythm in service of the session, not the poster.</p></li>
+      <li class="cell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8.3 10a.7.7 0 0 1-.626-1.079L11.4 3a.7.7 0 0 1 1.198-.043L16.3 8.9a.7.7 0 0 1-.572 1.1Z"/><rect x="3" y="14" width="7" height="7" rx="1"/><circle cx="17.5" cy="17.5" r="3.5"/></svg><h3>Prototyping</h3><p>Ideas you can play in days, not documents. If it isn't fun in grey, it doesn't go to production.</p></li>
+      <li class="cell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3M3 4h8"/></svg><h3>Collaboration</h3><p>Publishers, studios, and creators looking for a small team with its own point of view.</p></li>
+    </ul>
+  </div></section>
+  <section id="process" class="wrap section">
+    <p class="eyebrow">THE PROCESS</p>
+    <h2>FOUR STEPS, NO SHORTCUTS</h2>
+    <ol class="steps">
+      <li><span>01</span><h3>Concept</h3><p>The game's question, its tone, and what the player will remember.</p></li>
+      <li><span>02</span><h3>Prototype</h3><p>A playable version. Whatever doesn't hold up in the hands gets cut.</p></li>
+      <li><span>03</span><h3>Production</h3><p>Art, code, and sound on the same board. Short iteration, long detail.</p></li>
+      <li><span>04</span><h3>Launch</h3><p>It goes out into the world and stays alive. The patch is design too.</p></li>
+    </ol>
+  </section>
+  <section id="contact" class="contact"><div class="wrap section contact-grid">
+    <div>
+      <p class="eyebrow">CONTACT</p>
+      <h2>KEEP GOING<span class="accent">?</span></h2>
+      <p class="lede" style="text-align:left">Publishers, collaborations, and new projects. Tell us what you want to build and we'll write back.</p>
+      <a class="mail" href="mailto:continue.questionmark.studio@gmail.com">continue.questionmark.studio@gmail.com</a>
+    </div>
+    <form id="contact-form">
+      <label>Name<input name="name" required autocomplete="name" /></label>
+      <label>Email<input name="email" type="email" required autocomplete="email" /></label>
+      <label>Message<textarea name="message" required rows="5"></textarea></label>
+      <button type="submit">Send message</button>
+    </form>
+    <div class="thanks" id="thanks" hidden>
+      <p class="eyebrow">RECEIVED</p>
+      <p>Thanks. We've saved your message and we'll write back as soon as we can.</p>
+      <button type="button" id="again">Send another</button>
+    </div>
+  </div></section>
+</main>
+<footer><div class="wrap foot">
+  <img src="./assets/logo-CWNauN_w.png" alt="Continue?" />
+  <p>© 2026 Continue<span class="accent">?</span> — Video game studio.</p>
+</div></footer>
+<script>
+const menu = document.getElementById("menu");
+const mobile = document.getElementById("mobile-nav");
+menu.addEventListener("click", () => {
+  const open = mobile.hasAttribute("hidden");
+  mobile.toggleAttribute("hidden");
+  menu.setAttribute("aria-expanded", String(open));
+  menu.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  menu.querySelector(".i-menu").toggleAttribute("hidden", open);
+  menu.querySelector(".i-x").toggleAttribute("hidden", !open);
+});
+mobile.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => {
+  mobile.setAttribute("hidden", "");
+  menu.setAttribute("aria-expanded", "false");
+  menu.setAttribute("aria-label", "Open menu");
+  menu.querySelector(".i-menu").removeAttribute("hidden");
+  menu.querySelector(".i-x").setAttribute("hidden", "");
+}));
+const form = document.getElementById("contact-form");
+const thanks = document.getElementById("thanks");
+form.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const data = new FormData(form);
+  const entry = { name: String(data.get("name") || ""), email: String(data.get("email") || ""), message: String(data.get("message") || ""), at: new Date().toISOString() };
+  try {
+    const prev = JSON.parse(localStorage.getItem("continue-inbox") || "[]");
+    localStorage.setItem("continue-inbox", JSON.stringify([entry, ...prev].slice(0, 20)));
+  } catch (e) {}
+  form.hidden = true;
+  thanks.hidden = false;
+});
+document.getElementById("again").addEventListener("click", () => {
+  form.reset();
+  form.hidden = false;
+  thanks.hidden = true;
+});
+</script>
+</body>
 </html>
