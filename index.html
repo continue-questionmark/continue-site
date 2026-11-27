@@ -92,6 +92,8 @@ footer{border-top:1px solid var(--line)}
 .foot{display:flex;flex-direction:column;align-items:flex-start;gap:1.5rem;padding:3rem 0}
 .foot img{height:6rem;width:auto}
 .foot p{margin:0;font-size:.875rem;color:var(--muted)}
+.foot a{color:var(--muted);text-decoration:underline;text-underline-offset:.2em}
+.foot a:hover{color:var(--accent)}
 @media(min-width:768px){
   .desk{display:flex}.talk{display:inline-flex}.menu,.mobile{display:none!important}
   .kicker{font-size:1.875rem}
@@ -221,7 +223,7 @@ footer{border-top:1px solid var(--line)}
 </main>
 <footer><div class="wrap foot">
   <img src="./assets/logo-CWNauN_w.png" alt="Continue?" />
-  <p>© 2026 Continue<span class="accent">?</span> — Video game studio.</p>
+  <p>© 2026 Continue<span class="accent">?</span> — Video game studio. · <a href="./aviso-legal.html">Aviso legal / Legal notice</a></p>
 </div></footer>
 <script>
 const menu = document.getElementById("menu");
